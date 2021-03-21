@@ -83,15 +83,15 @@ The startDAO method while creating a new DAO<User> is used like this:
 
 ```
 @NotNull
-    public <T extends Serializable<T>> DAO<T> startDAO(@NotNull final Database database, 
-                                                       @NotNull final Class<T> clazz) throws DAOException {
-        switch (database.getType()) {
-            case MONGODB:
-                return new MongoDBDAO<>((MongoDB) database, clazz);
-            default:
-                return new SQLDAO<>((SQL) database, clazz);
-        }
-    }
+public <T extends Serializable<T>> DAO<T> startDAO(@NotNull final Database database, 
+                                                   @NotNull final Class<T> clazz) throws DAOException {
+switch (database.getType()) {
+   case MONGODB:
+        return new MongoDBDAO<>((MongoDB) database, clazz);
+   default:
+        return new SQLDAO<>((SQL) database, clazz);
+   }
+}
 ```
 
 After that, you have a perfectly working DAO for your Object, then it will get all information needed with the default database set on your connection factory.
