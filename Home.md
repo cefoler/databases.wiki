@@ -1,5 +1,17 @@
-Welcome to the databases wiki!
+# Welcome
 
-Take a look at our tutorials
+Feel ready to start using a innovative API? Take a look at our tutorials to start the development!
 
-[How to create a SQL connection with the API](https://github.com/celesteoficial/databases/wiki/Starting-a-SQL-connection)
+## Creating the first SQL connection
+
+How do we create our first instance of connection between our database? Check in the tutorial below how to do that!
+
+
+[SQL Connection guide](https://github.com/celesteoficial/databases/wiki/Starting-a-SQL-connection)
+
+## Creating a Redis connection and Channel creation
+
+Feel ready to start using Redis and our JedisPubSub channel creation based on annotations?
+
+
+[Redis guide](https://github.com/celesteoficial/databases/wiki/Starting-a-Redis-connection)
