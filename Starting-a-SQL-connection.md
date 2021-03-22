@@ -61,8 +61,7 @@ The databases API provides a default **DAO**, when using that, you should only s
 ```
 private final DAO<User> dao;
 
-public UserDAO(final BukkitPlugin plugin, final Database database) throws DAOException {
-    this.plugin = plugin;
+public UserDAO(final Database database) throws DAOException {
     this.dao = DatabaseFactory.getInstance().startDAO(database, User.class);
 
     createTable();
