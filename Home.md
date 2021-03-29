@@ -9,9 +9,9 @@ How do we create our first instance of connection between our database? Check in
 
 [SQL Connection guide](https://github.com/celesteoficial/databases/wiki/Starting-a-SQL-connection)
 
-## Creating a Redis connection and Channel creation
+## Creating a Messenger connection and Channel creation
 
-Feel ready to start using Redis and our JedisPubSub channel creation based on annotations?
+Feel ready to start using Redis or RabbitMQ and our channel creation based on annotations?
 
 
 [Redis guide](https://github.com/celesteoficial/databases/wiki/Starting-a-Redis-connection)
