@@ -33,22 +33,17 @@ Alright! Now you already know what properties is used to create the connection a
 @Getter
 public class ConnectionFactory {
 
-    private final Database database;
+      private final Storage sql;
 
-    public ConnectionFactory() throws FailedConnectionException {
-        this.database = DatabaseFactory.getInstance().startDatabase(
-          new PropertiesBuilder()
-            .with("type", "YOUR_DATABASE")
-            .with("hostname", "EXAMPLE_HOSTNAME")
-            .with("port", "3306")
-            .with("database", "EXAMPLE_DATABASE")
-            .with("username", "USERNAME_HERE")
-            .with("password", "A_GREAT_PASSWORD")
-            .with("path", getDataFolder().toPath().toAbsolutePath())
-            .wrap()
-        );
-    }
-
+      public void onLoad() {
+        this.sql = StorageFactory.getInstance().startStorage(new PropertiesBuilder()
+        .with("driver", "MongoDB")
+        .with("username", "MONGO_USERNAME")
+        .with("password", "MONGO_PASSWORD")
+        .with("hostnane", "MONGO_HOSTNAME")
+        .with("database", "MONGO_DATABASE")
+        .wrap());
+      }
 }
 ```
 
@@ -56,40 +51,15 @@ After instanciating the ConnectionFactory, the connection will be created! Now, 
 
 # DAO
 
-The databases API provides a default **DAO**, when using that, you should only specify what Query are you using for that type of method.
+The databases API provides a default **DAO** for all databases, for MongoDB, we don't need to add any annotations, as the DAO has it's default methods.
+
+The User object should always implements Serializable<User> to work with the DAO
 
 ```
-private final DAO<User> dao;
+private final StorageDAO<User> dao;
 
-public UserDAO(final Database database) throws DAOException {
-    this.dao = DatabaseFactory.getInstance().startDAO(database, User.class);
-
-    createTable();
-}
-
-@Query(
-"CREATE TABLE IF NOT EXISTS `user` (" +
-"`id` CHAR(36) NOT NULL PRIMARY KEY, " +
-"`name` CHAR(16) NOT NULL, " +
-"`credits` DOUBLE NOT NULL);"
-)
-public void createTable() {
-    dao.createTable();
-}
-```
-
-The startDAO method while creating a new DAO<User> is used like this:
-
-```
-@NotNull
-public <T extends Serializable<T>> DAO<T> startDAO(@NotNull final Database database, 
-                                                   @NotNull final Class<T> clazz) throws DAOException {
-switch (database.getType()) {
-   case MONGODB:
-        return new MongoDBDAO<>((MongoDB) database, clazz);
-   default:
-        return new SQLDAO<>((SQL) database, clazz);
-   }
+public UserFactory(final Storage storage) throws DAOException {
+    this.dao = storage.startDAO(User.class);
 }
 ```
 
