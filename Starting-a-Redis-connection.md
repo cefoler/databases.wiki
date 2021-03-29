@@ -50,5 +50,6 @@ To publish a value into a channel, you should use the DAO in the Messenger
 
 ```
 messenger.createDAO().publish("MY_MESSAGE", "::chat")
+```
 
 This message will be sent to the Chat channel, previously defined as "::chat" on ChatSubscribe and the things inside onMessage method will execute.
