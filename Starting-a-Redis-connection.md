@@ -12,7 +12,7 @@ RabbitMQ: "RABBIT"
 private Messenger<Jedis> messenger;
 
 public void load() {
-  this.redis = MessengerFactory.getInstance().startMessenger(new PropertiesBuilder()
+  this.messenger = MessengerFactory.getInstance().startMessenger(new PropertiesBuilder()
         .with("driver", "REDIS")
         .with("hostname", "REDIS_HOSTNAME")
         .with("port", "REDIS_PORT")
@@ -29,7 +29,7 @@ In the field "value", you should put the channel name that will be on the messen
 Here for example, we use Redis:
 ```
 @Subscribe(value = "::chat")
-public class ChatSubscribe extends JedisPubSub {
+public class ChatSubscribe extends AbstractListener {
 
     @Override @SneakyThrows
     public void onMessage(final String channel, final String message) {
