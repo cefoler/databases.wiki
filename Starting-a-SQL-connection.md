@@ -33,10 +33,10 @@ Alright! Now you already know what properties is used to create the connection a
 @Getter
 public class ConnectionFactory {
 
-      private final Storage sql;
+      private final Storage storage;
 
-      public void onLoad() {
-        this.sql = StorageFactory.getInstance().startStorage(new PropertiesBuilder()
+      public void start() {
+        this.storage = StorageFactory.getInstance().startStorage(new PropertiesBuilder()
         .with("driver", "MongoDB")
         .with("username", "MONGO_USERNAME")
         .with("password", "MONGO_PASSWORD")
@@ -53,7 +53,7 @@ After instanciating the ConnectionFactory, the connection will be created! Now, 
 
 The databases API provides a default **DAO** for all databases, for MongoDB, we don't need to add any annotations, as the DAO has it's default methods.
 
-The User object should always implements Serializable<User> to work with the DAO
+The User object should always implements Storable<User> to work with the DAO
 
 ```
 private final StorageDAO<User> dao;
