@@ -14,4 +14,4 @@ How do we create our first instance of connection between our database? Check in
 Feel ready to start using Redis or RabbitMQ and our channel creation based on annotations?
 
 
-[Redis guide](https://github.com/celesteoficial/databases/wiki/Starting-a-Redis-connection)
+[Messenger guide](https://github.com/celesteoficial/databases/wiki/Starting-a-Redis-connection)
