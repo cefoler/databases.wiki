@@ -8,16 +8,16 @@ Redis: "REDIS"
 RabbitMQ: "RABBIT"
 ```
 
-```
+```java
 private Messenger<Jedis> messenger;
 
 public void load() {
-  this.messenger = MessengerFactory.getInstance().startMessenger(new PropertiesBuilder()
+  this.messenger = MessengerFactory.getInstance().start(DataBuilder.create()
         .with("driver", "REDIS")
         .with("hostname", "REDIS_HOSTNAME")
         .with("port", "REDIS_PORT")
         .with("password", "REDIS_PASSWORD")
-        .wrap());
+      );
 }
 ```
 
