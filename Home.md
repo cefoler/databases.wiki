@@ -11,7 +11,7 @@ How do we create our first instance of connection between our database? Check in
 
 ## Creating a Messenger connection and Channel creation
 
-Feel ready to start using Redis or RabbitMQ and our channel creation based on annotations?
+Feel ready to start using Redis,RabbitMQ or Kafka and our channel creation based on annotations?
 
 
 [Messenger guide](https://github.com/celesteoficial/databases/wiki/Starting-a-Redis-connection)
