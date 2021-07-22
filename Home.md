@@ -2,7 +2,7 @@
 
 Feel ready to start using a innovative API? Take a look at our tutorials to start the development!
 
-## Creating the first SQL connection
+## Creating the first Storage connection
 
 How do we create our first instance of connection between our database? Check in the tutorial below how to do that!
 
