@@ -37,12 +37,12 @@ public class ConnectionFactory {
 
       public void start() {
         this.storage = StorageFactory.getInstance().startStorage(new PropertiesBuilder()
-        .with("driver", "MongoDB")
-        .with("username", "MONGO_USERNAME")
-        .with("password", "MONGO_PASSWORD")
-        .with("hostnane", "MONGO_HOSTNAME")
-        .with("database", "MONGO_DATABASE")
-        .wrap());
+          .with("driver", "MongoDB")
+          .with("username", "MONGO_USERNAME")
+          .with("password", "MONGO_PASSWORD")
+          .with("hostnane", "MONGO_HOSTNAME")
+          .with("database", "MONGO_DATABASE")
+        );
       }
 }
 ```
@@ -53,13 +53,13 @@ After instanciating the ConnectionFactory, the connection will be created! Now, 
 
 The databases API provides a default **DAO** for all databases, for MongoDB, we don't need to add any annotations, as the DAO has it's default methods.
 
-The User object should always implements Storable<User> to work with the DAO
+The User object should always have a @Storable annotation in the class and a @Key annotation at the key to work with the DAO
 
 ```
-private final StorageDAO<User> dao;
+private final StorageDao<User> dao;
 
-public UserFactory(final Storage storage) throws DAOException {
-    this.dao = storage.startDAO(User.class);
+public UserFactory(final Storage storage) throws DaoException {
+    this.dao = storage.startDao(User.class);
 }
 ```
 
