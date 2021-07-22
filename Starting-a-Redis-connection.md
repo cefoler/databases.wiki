@@ -24,10 +24,8 @@ public void load() {
 
 ---
 
-After that, to create a channel and automatically register, we should add the annotation "Subscribe" to our class
-In the field "value", you should put the channel name that will be on the messenger.
+After that we need to create our first messenger to receive messages at a specific channel.
 
-Here for example, we use Redis:
 ```java
 public final class ChatMessenger implements Listener {
 
@@ -43,7 +41,11 @@ public final class ChatMessenger implements Listener {
 }
 ```
 
-After that, your channel will be automatically registered to Messenger and when a message is sent to that channel, it will go there and that class will handle it.
+## How to subscribe a channel
+
+```java
+messenger.createDao().subscribe("::chat", new ChatSubscribe());
+```
 
 ---
 
@@ -56,9 +58,3 @@ messenger.createDao().publish("MY_MESSAGE", "::chat")
 ```
 
 This message will be sent to the Chat channel, previously defined as "::chat" on ChatSubscribe and the things inside onMessage method will execute.
-
-## How to subscribe a channel
-
-```java
-messenger.createDao().subscribe("::chat", new ChatSubscribe());
-```
